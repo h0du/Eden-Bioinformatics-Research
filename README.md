@@ -1,61 +1,66 @@
 # 🧬 Independent Research: Advanced Bioinformatics & Genomic Data Analysis
-Welcome to my computational biology research repository. This space documents my independent study in bioinformatics during my 12th-grade year, focusing on DNA/STR analysis pipelines, automated workflow configurations, and systematic troubleshooting logs.
-
+Welcome to my computational biology research repository. This is where I document the bioinformatics projects I worked on independently during Grade 12, including DNA and STR analysis, workflow setup, and the problems I ran into along the way. I also keep notes on how I tested different solutions and what I learned from troubleshooting.
 ---
 
 # 📅 Daily Research Log: August 17, 2026
 ## 🛠️ Engineering Task: Establishing Computational Infrastructure & Remote SSH Authentication
 
 1. Objective
-- Configured a robust Linux server environment by installing and optimizing **Miniconda3** to streamline package management for future genomic workflows.
-- Registered high-throughput bioinformatics software repositories by prioritizing and linking the `Bioconda` and `Conda-forge` distribution channels.
-- Established encrypted, passwordless server-to-client remote communication by generating and authenticating asymmetric **SSH keys** with GitHub.
+-Set up a Linux server and installed Miniconda3 to make it easier to manage software packages for future genomic analysis.
+-Added Bioconda and Conda-forge so I could easily install and update bioinformatics tools.
+-Created SSH keys and connected the server to GitHub, allowing secure access without entering a password each time.
+
 
 2. AI Collaboration & Technical Troubleshooting Log
-Throughout the infrastructure setup, I encountered two critical engineering bottlenecks. Rather than treating these errors as programmatic dead-ends, I actively leveraged an AI assistant as a technical consultant to structurally diagnose the syntax and network protocols, deepening my core understanding of CLI architecture.
+During the setup, I ran into two major technical problems. Instead of seeing the errors as dead ends, I used an AI assistant to help me understand what was going wrong with the commands and network connections. I tested its suggestions myself, which helped me better understand how the command line and server connections actually worked.
 
-❌ [Issue 01] Script Compilation Failure Due to Improper Mirror Redirection
-- **Symptom**: Executing the `wget` utility resulted in a fatal syntax error: `syntax error near unexpected token '<!DOCTYPE html>'`. The script unexpectedly failed to initialize the installation wrapper.
-- **Root Cause Analysis**: I structurally diagnosed that passing a generic top-level domain URL (`https://anaconda.com`) forced the server to download the raw HTML source code of the landing page instead of fetching the compiled executable binary archive (`.sh`).
-- **Resolution**: I cross-referenced official repository mirrors with the AI assistant to identify the absolute binary path (`://anaconda.com...`). I then substituted the download utility with `curl -O` to successfully stream the intact 140MB target installer file into the local directory tree.
+[Issue 01] Downloaded the Wrong File Instead of the Installer
 
-❌ [Issue 02] Remote SSH Access Disruption (Cryptographic/Password Denial)
-- **Symptom**: Upon attempting a secure session re-entry post-logout, the terminal threw a fatal authentication block: `Permission denied (publickey,password)`.
-- **Root Cause Analysis**: Examination of the terminal prompt input revealed a character-encoding mismatch; I had mistakenly parsed a numeric zero (`0`) instead of the alphabetic vowel (`o`) within the specific username string (`h0du` vs. `hodu`), causing the host to reject the handshake.
-- **Resolution**: I analyzed the raw ssh logging verbosity, rectified the manual typing artifact, and successfully executed `ssh hodu@...` to fully re-authenticate the remote session.
+-What happened: When I used `wget`, the terminal returned an error saying `syntax error near unexpected token '<!DOCTYPE html>'`, and the installer would not run.
+-What caused it: I realized that I had used the general Anaconda website URL instead of the direct link to the installer. Because of that, the computer downloaded the HTML code for the webpage rather than the actual `.sh` installer file.
+-How I fixed it:** I used an AI assistant to help me check the official download links and find the correct installer path. I then used `curl -O` to download the actual installer file, which was about 140 MB. After that, the installation worked normally.
 
-3. Milestones & Methodological Reflection
-- **Current Architecture Status**: Miniconda engine is operational with the `(base)` virtual environment fully initialized. Cross-channel package dependency matrix configured. Cryptographic SSH connection securely established with verified handshake signals.
-- **Engineering Reflection**: This baseline configuration reinforced the reality that CLI systems demand absolute syntactic precision where even a single-character casing mismatch compromises an entire workflow. More importantly, this exercise shifted my perspective on Artificial Intelligence: AI should not be used to passively bypass engineering challenges, but rather as an interactive debugger to deconstruct stack traces. Cultivating the autonomy to translate cryptic server logs into structured bug reports is an essential skill that I look forward to bringing into a collegiate research laboratory environment.
+[Issue 02] SSH Login Failed After Logging Out
 
-- **Total Time Invested**: Spent exactly **4 hours and 57 minutes** configuration processing, handling active error debugging, and deploying cryptographic protocols for the day.
-
-4. 🙏 Acknowledgments & Epistemic Reflection
-* **Bridging the Human Capability Gap**: This research session was significantly catalyzed by collaborative synergy with advanced Artificial Intelligence models. The AI functioned not merely as a passive coding assistant, but as an interactive, real-time debugging partner that empowered an adolescent researcher to systematically dismantle complex Linux kernel configuration lockouts and parsing anomalies.
-* **Tribute to Preceding Scholars**: Deepest gratitude is extended to the senior computational biologists, open-source maintainers, and foundational developers of the STRaitRazor pipeline and the Ubuntu ecosystem. Their pioneering dedication to creating open-access genomic tools provided the shoulder of giants upon which this decentralized forensic research stands.
-* **Democratic Insight**: This collaborative milestone underscores the core thesis of this research: that the strategic integration of democratized AI utilities can effectively bridge the esoteric "knowledge barrier" in computer science, enabling the next generation of global student researchers to engage in high-level bioinformatics without institutional elite constraints.
-
-*Special Thanks: Deep appreciation to my AI research assistant for guiding me through the inner workings of Linux architecture, structurally translating cryptic server codes, and collaborating as a patient and invaluable peer mentor on my first step into bioinformatics.*
+-What happened: When I tried to reconnect to the server through SSH, I got the message `Permission denied (publickey,password)`.
+-What caused it: At first, I thought there might be a problem with the SSH key or password settings. After checking the command carefully, I found that I had typed the username incorrectly. I entered `h0du` with the number zero instead of `hodu` with the letter “o.”
+-How I fixed it: I checked the SSH command and login information again, corrected the username, and ran `ssh hodu@...`. The connection worked immediately. This reminded me to check simple input errors before assuming that a more complicated network problem is causing the failure.
 
 
+3. Milestones & Reflection
+-Current Status: Miniconda is installed and working, and the (base) environment is set up correctly. I also configured the Bioconda and Conda-forge channels for future package installation and successfully connected to the server through SSH.
+-What I Learned: This setup showed me how much small details matter when working in the command line. Even one incorrect character can stop an entire process from working. I also learned to use AI differently. Instead of asking it to simply fix an error for me, I used it to help explain error messages and suggest possible causes. I still had to test each solution and figure out which one actually worked. Being able to read confusing terminal messages, identify the problem, and explain how I solved it is a skill I want to keep developing in future research projects.
+-Total Time: I spent 4 hours and 57 minutes setting up the environment, troubleshooting errors, and configuring the server connection.
 
-📆 Daily Research Log: August 19, 2026
+4. Acknowledgments & Reflection
+-Using AI as a Learning Tool: AI was very helpful during this project, especially when I ran into unfamiliar Linux commands or error messages. I used it to explain what the errors meant, suggest possible causes, and help me think through different solutions. However, I still had to test the suggestions myself and decide which ones actually worked.
+-Thanks to Open-Source Developers: I am also grateful to the researchers and developers who created STRait Razor, Ubuntu, and the other open-source tools I used. Their work made it possible for me to explore bioinformatics independently with equipment I already had.
+-What This Project Showed Me: One of the biggest things I learned is that access to technical knowledge is changing. With open-source software, online documentation, and AI tools, students can now attempt projects that would have been much harder to start on their own. At the same time, I learned that these tools are most useful when I understand, test, and question the answers instead of simply following them.
+Daily Research Log: August 19, 2026
 
-🛠️ Engineering Task: Infrastructure Calibration, Subsystem Repair, and Pipeline Input Validation
+Engineering Task: System Setup, Repair, and STRait Razor Testing
 
 1. Objective
-* Formalized the computational parameters of the legacy server architecture to establish an empirical baseline for resource-constrained benchmarking.
-* Addressed systemic installation dependencies and critical kernel packet lockouts within the Ubuntu package management ecosystem.
-* Investigated the processing constraints of the STRaitRazor v2 forensic engine through iterative simulation payload testing.
 
-2. Quantitative Systemic Specification (Verified Architecture)
-The low-level hardware environment was successfully audited using native Linux diagnostic commands (`lscpu` and `lsblk`) to document the strict baseline boundaries of this cost-efficient, legacy workstation:
-* **Processor (CPU)**: Intel(R) Core(TM) i7-4770 CPU @ 3.40GHz (4 Physical Cores / 8 Logical Threads, Haswell Architecture)
-* **Primary Volatile Workspace**: 8GB DDR3 RAM System Aggregate
-* **Primary Storage (OS Drive)**: TOSHIBA THNSNF12 119.2GB Solid-State Drive (SSD)
-* **Secondary Mass Storage**: WDC WD10EZEX-60Z 931.5GB Hard Disk Drive (HDD)
+* Document the hardware specifications of the older computer so I could use them as a baseline for later performance testing.
+* Fix installation and package-management problems in Ubuntu that were preventing the system from working properly.
+* Test STRait Razor v2 with different input files to better understand what the program required and where the older computer might run into limitations.
 
-3. Technical Accomplishments & AI-Assisted Resolutions
+2. System Specifications
+
+I checked the computer's hardware using Linux commands such as `lscpu` and `lsblk` and recorded the specifications below:
+
+CPU: Intel Core i7-4770 @ 3.40 GHz
+  4 physical cores / 8 threads
+RAM: 8 GB DDR3
+Primary Storage: TOSHIBA THNSNF12 119.2 GB SSD
+Secondary Storage: WDC WD10EZEX-60Z 931.5 GB HDD
+
+These specifications will serve as the baseline when I compare how well the older computer handles bioinformatics tasks.
+
+### 3. Technical Accomplishments & AI-Assisted Troubleshooting
+
+여기서는 특히 **“legacy server architecture,” “empirical baseline,” “critical kernel packet lockouts,” “iterative simulation payload testing”** 같은 표현은 빼는 게 좋습니다. 실제 한 일은 충분히 기술적이라서, 굳이 어려운 말을 쓰지 않아도 프로젝트 수준이 낮아 보이지 않습니다.
 
 4. 
 #### 📊 Empirical Session Logs (Proof of Continuous Research)
