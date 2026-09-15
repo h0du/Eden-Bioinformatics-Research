@@ -99,7 +99,8 @@ This restored the package-management system and allowed me to continue preparing
 
 #### STRait Razor Testing
 
-I also confirmed that the compiled STRait Razor program could run on the Linux system and load its configuration files, including `ForenSeqv1.27.config`.
+I also confirmed that the compiled STRait Razor program could run on the Linux system and load its configuration files, including 
+`ForenSeqv1.27.config`.
 
 This was an important step because it established that the main analysis software could run on the older computer before I began testing it with authentic sequencing data.
 
@@ -194,6 +195,8 @@ I compared three thread settings:
 - **1 thread:** baseline
 - **4 threads:** matching the number of physical CPU cores
 - **8 threads:** using all logical threads provided by Hyper-Threading
+
+This was an initial computational benchmark to understand the behavior of the older computer, rather than a final benchmark of the forensic DNA workflow.
 
 The measured results were:
 
