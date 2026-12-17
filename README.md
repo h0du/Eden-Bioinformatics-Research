@@ -237,9 +237,9 @@ I interpret this as an observation about this specific experiment rather than a 
 
 ### 4. Performance Visualization
 
-![Forensic Benchmark Chart](./forensic_benchmark_chart.png)
+![FastQC Performance at Different Thread Settings](./fastqc_performance.svg)
 
-*Figure 1: Processing time and maximum RAM usage under different thread settings.*
+*Figure 1. FastQC processing time and peak memory usage at different thread settings.*
 
 The graph illustrates the trade-off between processing time and memory use.
 
@@ -350,8 +350,8 @@ import numpy as np
 
 threads = [
     '1 Thread\n(Baseline)',
-    '4 Threads\n(Physical Cores)',
-    '8 Threads\n(Hyper-Threading)'
+    '4 Threads',
+    '8 Threads'
 ]
 
 elapsed_times = [4.50, 2.17, 2.16]
@@ -413,7 +413,7 @@ for i, txt in enumerate(ram_usage):
     )
 
 plt.title(
-    'Forensic DNA Workflow Performance vs. Thread Scaling\n'
+    'FastQC Performance at Different Thread Settings\n'
     '(Under Controlled Memory Conditions)',
     fontsize=14,
     fontweight='bold',
