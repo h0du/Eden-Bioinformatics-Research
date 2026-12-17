@@ -4,6 +4,27 @@ Welcome to my computational biology research repository. This is where I documen
 
 I also record how I tested different solutions, used AI as a learning and troubleshooting tool, and learned from the process. My goal is not only to obtain results, but also to understand how scientific computing can be carried out with limited resources and technical experience.
 
+
+## Research Overview
+
+I am exploring whether older, low-cost computers can support forensic DNA data processing. I built a Linux research environment on a ten-year-old desktop with an Intel Core i7-4770 processor and 8 GB of RAM, resolved software dependency problems, and configured STRait Razor.
+
+### Preliminary FastQC Results
+
+| Thread setting | Processing time | Peak memory usage |
+|---:|---:|---:|
+| 1 | 4.50 s | 196.8 MB |
+| 4 | 2.17 s | 274.8 MB |
+| 8 | 2.16 s | 297.8 MB |
+
+The recorded processing time decreased from 4.50 to 2.17 seconds at the four-thread setting, with almost no further improvement at eight. These are preliminary measurements, not proof of CPU scaling: FastQC's thread option controls concurrent file processing, and the cause of the observed differences remains unverified.
+
+### Current Research Status
+
+The Linux environment and STRait Razor configuration are working. Further testing and validation against reference data are needed. I have not established that STR analysis results match those from a research-grade computer.
+
+The detailed research logs and experimental commands are preserved below.
+
 ---
 
 # 📅 Daily Research Log: August 17, 2026
@@ -210,7 +231,7 @@ The results showed that increasing the number of threads from 1 to 4 substantial
 
 However, increasing from 4 to 8 threads produced almost no additional speed improvement, while maximum RAM usage increased.
 
-This suggests that, for this particular workload and computer, using all available logical threads did not provide a meaningful advantage over using the four physical CPU cores.
+For this recorded workload, the eight-thread setting did not provide a meaningful improvement over the four-thread setting. This does not establish how many CPU cores were actually used.
 
 I interpret this as an observation about this specific experiment rather than a general rule about all computers or bioinformatics programs.
 
@@ -316,7 +337,7 @@ I used FastQC to perform a controlled comparison of different thread settings:
 /usr/bin/time -v fastqc -t 8 forensic_heavy_target.fastq 2> benchmark_t8.txt
 ```
 
-The `-t` option controls the number of threads used by FastQC, while `/usr/bin/time -v` records detailed resource information such as elapsed time and maximum memory usage.
+The `-t` option controls the number of files FastQC can process concurrently, while `/usr/bin/time -v` records detailed resource information such as elapsed time and maximum memory usage.
 
 ### 10. Creating the Performance Graph
 
@@ -417,7 +438,7 @@ python3 STRaitRazor/draw_chart.py
 I transferred the generated graph from the Linux server to my MacBook so I could review and use it as part of the research documentation:
 
 ```bash
-scp hodu@192.168.219.120:~/STRaitRazor/forensic_benchmark_chart.png ~/Desktop/
+scp USER@SERVER_IP:~/STRaitRazor/forensic_benchmark_chart.png ~/Desktop/
 
 open ~/Desktop/forensic_benchmark_chart.png
 ```
