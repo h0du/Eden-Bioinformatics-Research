@@ -17,11 +17,11 @@ I am exploring whether older, low-cost computers can support forensic DNA data p
 | 4 | 2.17 s | 274.8 MB |
 | 8 | 2.16 s | 297.8 MB |
 
-The recorded processing time decreased from 4.50 to 2.17 seconds at the four-thread setting, with almost no further improvement at eight. These are preliminary measurements, not proof of CPU scaling: FastQC's thread option controls concurrent file processing, and the cause of the observed differences remains unverified.
+The recorded processing time decreased from 4.50 to 2.17 seconds at the four-thread setting, with almost no further improvement at eight. These are preliminary measurements, not proof of CPU scaling: FastQC's thread option behaves differently depending on the software version and input workload, and the cause of the observed differences remains unverified.
 
 ### Current Research Status
 
-The Linux environment and STRait Razor configuration are working. Further testing and validation against reference data are needed. I have not established that STR analysis results match those from a research-grade computer.
+The Linux environment and STRait Razor configuration are working. The actual NIST PowerSeq 46GY FASTQ pilot and validation against reference data remain future work. I have not established that STR analysis results match those from a research-grade computer.
 
 The detailed research logs and experimental commands are preserved below.
 
@@ -179,7 +179,7 @@ This experience reinforced an important part of my research question: in resourc
 
 # 📅 Daily Research Log: August 21, 2026
 
-## 📊 Research Task: Memory Limits, Thread Scaling, and Performance Testing
+## 📊 Research Task: Memory Limits and Preliminary FastQC Performance Testing
 
 ### 1. Objective
 
@@ -188,7 +188,7 @@ After establishing the basic software environment, I began testing how the older
 The goals of this session were to:
 
 - Test the system under a controlled memory limit.
-- Examine how processing time changed when using 1, 4, and 8 threads.
+- Examine how processing time changed with FastQC's `-t` settings of 1, 4, and 8.
 - Measure maximum RAM usage during the experiments.
 - Create a simple visualization of the performance results.
 - Begin developing a reproducible method for measuring computational resources.
@@ -213,41 +213,43 @@ I used a 1.1 GB high-throughput FASTQ dataset for the initial performance experi
 
 I compared three thread settings:
 
-- **1 thread:** baseline
-- **4 threads:** matching the number of physical CPU cores
-- **8 threads:** using all logical threads provided by Hyper-Threading
+- **`-t 1`:** baseline setting
+- **`-t 4`:** four requested threads
+- **`-t 8`:** eight requested threads
 
-This was an initial computational benchmark to understand the behavior of the older computer, rather than a final benchmark of the forensic DNA workflow.
+This was an initial FastQC benchmark to understand the behavior of the older computer, rather than a benchmark of a complete forensic DNA workflow.
 
 The measured results were:
 
-| Threads | Processing Time | Maximum RAM Usage |
+| FastQC `-t` setting | Processing Time | Maximum RAM Usage |
 |---|---:|---:|
 | 1 | 4.50 s | 196.8 MB |
 | 4 | 2.17 s | 274.8 MB |
 | 8 | 2.16 s | 297.8 MB |
 
-The results showed that increasing the number of threads from 1 to 4 substantially reduced processing time.
+The recorded processing time decreased from 4.50 seconds to 2.17 seconds when the FastQC thread setting increased from 1 to 4. Increasing the setting from 4 to 8 produced almost no further improvement, while maximum RAM usage increased.
 
-However, increasing from 4 to 8 threads produced almost no additional speed improvement, while maximum RAM usage increased.
+#### Limitations of the Preliminary Benchmark
 
-For this recorded workload, the eight-thread setting did not provide a meaningful improvement over the four-thread setting. This does not establish how many CPU cores were actually used.
+*Retrospective clarification (December 2026):*
 
-I interpret this as an observation about this specific experiment rather than a general rule about all computers or bioinformatics programs.
+This was a preliminary FastQC benchmark on one computer, not a complete STRait Razor analysis. FastQC's handling of the `-t` option depends on the software version and input workload; a requested thread setting does not by itself establish how many physical cores or logical CPU threads were used. These results alone therefore do not establish CPU thread-scaling performance.
+
+I need to repeat the benchmarks, verify the FastQC version and input workload, and monitor CPU and disk activity before drawing broader conclusions. The STRait Razor pilot on the actual NIST PowerSeq 46GY FASTQ data and validation of the output against reference data remain future work, as documented in the [September 8 environment check](./03_STRaitRazor/00_Setup_and_Readiness/STRaitRazor_Environment_Check_2026-09-08.md).
 
 ### 4. Performance Visualization
 
 ![FastQC Performance at Different Thread Settings](./fastqc_performance.svg)
 
-*Figure 1. FastQC processing time and peak memory usage at different thread settings.*
+*Figure 1: Recorded FastQC processing time and maximum RAM usage under three requested thread settings. The display chart was replotted and its labels clarified in December 2026; the measured values are unchanged.*
 
 The graph illustrates the trade-off between processing time and memory use.
 
-The largest improvement occurred when moving from 1 to 4 threads, where processing time decreased from 4.50 seconds to 2.17 seconds.
+The largest observed change occurred between the FastQC settings of 1 and 4, where processing time decreased from 4.50 seconds to 2.17 seconds.
 
-The change from 4 to 8 threads was very small, decreasing processing time by only 0.01 seconds while increasing maximum RAM usage from 274.8 MB to 297.8 MB.
+The change from settings 4 to 8 was very small, decreasing processing time by only 0.01 seconds while increasing maximum RAM usage from 274.8 MB to 297.8 MB.
 
-These results provide an initial example of why simply increasing the number of available threads does not always produce proportional performance improvements.
+This graph describes the observed differences between the requested settings, not verified CPU utilization or the scaling of a full forensic workflow.
 
 ---
 
@@ -322,7 +324,7 @@ reset
 
 This allowed me to recover the research environment and continue testing.
 
-### 9. Thread-Scaling Experiments
+### 9. Preliminary FastQC Benchmark
 
 I used FastQC to perform a controlled comparison of different thread settings:
 
@@ -337,11 +339,11 @@ I used FastQC to perform a controlled comparison of different thread settings:
 /usr/bin/time -v fastqc -t 8 forensic_heavy_target.fastq 2> benchmark_t8.txt
 ```
 
-The `-t` option controls the number of files FastQC can process concurrently, while `/usr/bin/time -v` records detailed resource information such as elapsed time and maximum memory usage.
+The `-t` option specifies FastQC's requested thread setting; its actual parallel processing behavior depends on version and workload. `/usr/bin/time -v` records elapsed time and maximum resident memory usage.
 
 ### 10. Creating the Performance Graph
 
-I used Python and Matplotlib to turn the measured results into a graph:
+I used Python and Matplotlib to turn the measured results into a graph. The following code recreates the PNG version of the benchmark graph, with chart title and axis labels clarified in December 2026. The original measured values have not been changed:
 
 ```bash
 cat << 'EOF' > STRaitRazor/draw_chart.py
@@ -349,9 +351,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 threads = [
-    '1 Thread\n(Baseline)',
-    '4 Threads',
-    '8 Threads'
+    '-t 1',
+    '-t 4',
+    '-t 8'
 ]
 
 elapsed_times = [4.50, 2.17, 2.16]
@@ -371,6 +373,7 @@ bars = ax1.bar(
     linewidth=1
 )
 
+ax1.set_xlabel('FastQC thread setting', fontsize=12)
 ax1.set_ylabel('Execution Time (Seconds)', fontsize=13, fontweight='bold')
 ax1.set_ylim(0, 5.5)
 
@@ -413,8 +416,7 @@ for i, txt in enumerate(ram_usage):
     )
 
 plt.title(
-    'FastQC Performance at Different Thread Settings\n'
-    '(Under Controlled Memory Conditions)',
+    'Preliminary FastQC Benchmark: Runtime and Memory Usage',
     fontsize=14,
     fontweight='bold',
     pad=20
